@@ -1,0 +1,56 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage[htt]{hyphenat}
+\sloppy
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black]{hyperref}
+
+\title{Wearables and Habits: Do Wearable Adopters Follow the Social-Media Running-Shoe Trend?\\\large Issue \#11}
+\date{9 December 2026}
+\author{}
+
+\begin{document}
+\maketitle
+
+\section{Summary}
+Exploratory test of an idea motivated by recent social-media running culture (run-club boom, viral ``specialist'' shoe brands such as Hoka, On, Brooks, Saucony). Idea: if wearables pull people into the running scene, adopters should shift toward \emph{specialist} running brands, a sharper outcome than ``any running purchase''.
+\begin{itemize}[nosep]
+\item \textbf{A real trend exists in the data, but it is not about Hoka/On.} Among brand-identified shoe purchases, the specialist-brand share is 31\% in 2018H1, dips to 26\% in 2019--2020, and rises to 39\% in 2022H1 and 38\% in 2022H2 (Figure~\ref{fig:share}). Hoka + On is tiny (0.5\%--2.7\% of purchases; about 20--40 purchases a half-year at most), so the movement is mostly Brooks, ASICS and Saucony.
+\item \textbf{No detectable adopter effect.} In a stacked-cohort DiD (173 clean adopters with a $\pm$6-quarter window, 1{,}707 never-treated controls), adoption changes the probability of a specialist-brand shoe purchase by $+0.001$ (0.005) per quarter against a baseline of 0.017 (Table~\ref{tab:did}); legacy brands $+0.000$ (0.007); any shoe $+0.023$ (0.015). Adopters from 2021 onward (the social-media era, only 29 adopters) show $-0.003$ (0.010), too imprecise to say anything.
+\item \textbf{Verdict.} Null, not informative at this sample size: a specialist-brand effect larger than roughly $\pm0.01$ per quarter (about 60\% of baseline) is within the confidence interval. The idea does not rescue the outcome problem of \#7 and \#9, and the data cannot support a social-media-era claim (the post-2021 subsample is small and calendar data stop in 2023Q1).
+\end{itemize}
+
+\section{Data and design}
+\begin{itemize}[nosep]
+\item \textbf{Brands} are keyword matches on the purchase title within Category \texttt{SHOES}, 2018--2022. \emph{Specialist}: Hoka, On (Cloud/Running), Brooks, ASICS, Saucony, Altra, Salomon, Mizuno. \emph{Legacy}: Nike, Adidas, New Balance, Under Armour, Puma, Reebok (excluding specialist matches). Titles without a listed brand are dropped from the share in Figure~\ref{fig:share} but still count in ``any shoe''. Matches are crude (e.g.\ ``On'' needs ``Cloud/Running'' to avoid noise, so On is probably undercounted).
+\item \textbf{Panel:} balanced user-quarters, 2018Q1--2022Q4 (users observed throughout). Outcome: indicator for at least one such shoe purchase in the quarter. ``Clean'' adopters as in \#5/\#7.
+\item \textbf{Estimator:} stacked cohorts. For each adoption quarter $g$ with $g\pm6$ inside the panel, adopters of cohort $g$ plus all never-treated users in $g-6,\dots,g+6$, with user$\times$cohort and quarter$\times$cohort fixed effects (exact two-way demeaning because every cohort block is balanced) and user-clustered SEs. This avoids the forbidden comparisons of two-way FE with staggered timing. Event studies use $e=-1$ as the reference.
+\end{itemize}
+
+\section{Results}
+\begin{figure}[h]\centering
+\includegraphics[width=.75\textwidth]{../code/analysis/outputs/social_brand_share.png}
+\caption{Share of brand-identified shoe purchases going to specialist brands, and to Hoka + On, by half-year.}\label{fig:share}
+\end{figure}
+
+\begin{table}[h]\centering\small
+\caption{Post-adoption effect on the quarterly probability of a shoe purchase (SE in parentheses).}\label{tab:did}
+\input{../code/analysis/outputs/social_brand_tab.tex}
+\end{table}
+
+\begin{figure}[h]\centering
+\includegraphics[width=\textwidth]{../code/analysis/outputs/social_brand_es.png}
+\caption{Stacked-cohort event studies (95\% CIs, reference $e=-1$). Pre-period coefficients are mostly negative because the single reference quarter is noisy (the baseline rate is about 2\%); there is no pre-trend slope and no post-adoption break.}\label{fig:es}
+\end{figure}
+
+\section{Caveats and follow-ups}
+\begin{itemize}[nosep]
+\item Only 173 adopters (29 from 2021 on) survive the balanced-panel and $\pm$6-quarter requirements; unbalanced panels or $\pm$4 quarters would add power.
+\item Brand parsing is keyword-based and unvalidated; the specialist share trend could partly reflect title-format or missing-category changes (see the 2018 missingness quirk in \#5).
+\item The trend in Figure~\ref{fig:share} is descriptive and not tied to social media directly; no social-media exposure is observed. A cleaner test would use search or social-attention series (e.g.\ Google Trends for ``run club'') as a time-varying exposure.
+\item Pooled across a population with strong pre-adoption purchasing ramps (\#7), a null here also fits ``wearable adopters are not the run-club joiners''.
+\end{itemize}
+\end{document}
